@@ -1,0 +1,9 @@
+# macOS system files
+.DS_Store
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# VS Code workspace settings
+.vscode/

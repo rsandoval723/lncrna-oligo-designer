@@ -1,0 +1,8 @@
+name: oligo-py
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - biopython
+prefix: /Users/rafaelsandoval/miniforge3/envs/oligo-py
