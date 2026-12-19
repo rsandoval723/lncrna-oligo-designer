@@ -1,9 +1,8 @@
-# macOS system files
-.DS_Store
-
-# Python caches
+# Large intermediate alignment & index files
+*.sam
+*.bam
+*.ebwt
+*.fa.gz
+data/gencode.v47.transcripts.fa
 __pycache__/
-*.py[cod]
-
-# VS Code workspace settings
-.vscode/
+.DS_Store

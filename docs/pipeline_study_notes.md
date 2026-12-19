@@ -21,3 +21,5 @@
 * **`for _, row in df.iterrows():`**: Iterates row-by-row over `(index, Series)` pairs; `_` discards the row index label.
 * **Spacing check**: `all(abs(row["start"] - picked["start"]) >= 50 for picked in selected_rows)` evaluates inside-out to ensure every new pick is $\ge 50$ nt away from all previously selected leads.
 * **Batch `NCBIWWW.qblast()`**: Submitting a multi-FASTA string (`>header\nsequence`) screens all 10 candidates in one API call and parses results with `NCBIXML.parse()`.
+
+
