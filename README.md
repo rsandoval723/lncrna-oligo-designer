@@ -69,3 +69,18 @@ python scripts/04_offtarget_screen.py
 * Python 3.11+
 * `biopython`
 * `pandas`
+
+---
+
+## CRISPRi (dCas9-KRAB) Silencing & Modality Comparison (Steps 5–7)
+
+Because nuclear-retained lncRNAs like *MALAT1* can exert both *cis*-transcriptional and *trans*-post-transcriptional functions, this pipeline pairs post-transcriptional gapmer ASOs with **CRISPRi transcriptional repression**:
+
+| Step | Script | Method / Biophysical Criteria | Output | Candidate Count |
+| :--- | :--- | :--- | :--- | :--- |
+| **5. CRISPRi Tiling** | `scripts/05_design_crispri_sgrnas.py` | Dual-strand `5'-NGG-3'` PAM scan across `[-50, +300 bp]` TSS window; 40–70% GC; exclude Pol III terminator (`TTTT`) & G-quadruplex (`GGGG`) motifs; rank by `+50 bp` TSS sweet spot | `results/05_crispri_sgrnas.csv` & `05_crispri_candidates.fa` | **46 vetted sgRNAs** (from 75 `NGG` sites) |
+| **6. Bowtie Off-Target Screen** | `scripts/06_crispri_offtarget_screen.py` | Automated `bowtie -f -v 2 -a -S` alignment against **GENCODE v47** human transcriptome + SAM parsing (`NM:i:` edit distance, locus-aware filtering of *MALAT1* & overlapping antisense locus `ENSG00000270117`) | `results/06_crispri_sgrnas_ranked.csv` | **0 distal off-targets** (`0mm`, `1mm`, `2mm`) on top leads |
+| **7. Modality Shortlist** | `scripts/07_compare_modalities.py` | Combines top 5 Gapmer ASOs and top 5 CRISPRi sgRNAs with ready-to-order BsmBI U6 cloning overhangs (`pLKO.1` / `lentiGuide-Puro`) | `results/07_final_therapeutic_shortlist.csv` | **10 wet-lab candidates** |
+
+### Additional Dependencies
+- `bowtie` (v1) for ungapped 20-nt spacer transcriptome off-target alignment
